@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server development | Amin Ale</title>
+<meta name="description" content="Production MCP servers for SaaS and business tools: OAuth 2.1, least-privilege scopes, rate limiting, and multi-tenant governance. Backed by three inspectable open-source servers.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <div class="brand">
+      <a href="index.html">Amin Ale</a>
+      <span class="tag">Production-safe backend &amp; AI engineering</span>
+    </div>
+    <nav class="nav-links">
+      <a href="offer-mcp.html" class="active">MCP servers</a>
+      <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
+      <a href="offer-ai-retrofit.html">AI retrofit</a>
+      <a href="offer-stripe.html">Stripe billing</a>
+      <a href="offer-extraction.html">Doc extraction</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Offer 01 &middot; MCP servers</div>
+    <h1>MCP servers that survive real auth and real tenants.</h1>
+    <p class="lead">I build Model Context Protocol servers that connect Claude and other clients to your SaaS and business tools, with the OAuth flows, scope discipline, rate limiting, and governance layer that auto-generators and $9/hr bidders can't produce.</p>
+    <p class="sub"><strong>For:</strong> teams posting "build an MCP server for our tools," and anyone who needs the multi-tenant / audit / RBAC slice done right.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+
+        <div class="block">
+          <h2>What you get</h2>
+          <ul class="ticks">
+            <li>Full OAuth 2.1 authorization-code + PKCE flow, automatic token refresh, and a permission-locked local token store. Not a bearer token pasted in a config.</li>
+            <li>Least-privilege scope validation against the provider's real scope set, so the server can only do what it's authorized to do.</li>
+            <li>Dual token-bucket rate limiting, exponential backoff that honors <code>Retry-After</code>, and structured, actionable error mapping.</li>
+            <li>Both stdio and Streamable HTTP transports, verified booting and serving.</li>
+            <li>The governance slice when you need it: per-tool RBAC, per-tenant isolation, PII redaction on results, request signing, and an exportable audit trail.</li>
+            <li>An offline test suite against a faithful fake of the upstream API: no credentials needed to run it.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Proof: three servers you can read</h2>
+          <div class="proof-list">
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">mcp-gateway: governance &amp; audit gateway</div>
+                <div class="d">Reverse-proxy adding RBAC, tenant isolation, redaction, signing, and audit to any MCP server. The flagship.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/mcp-gateway/blob/main/docs/what-production-mcp-actually-requires.md">Write-up</a>
+                <a href="https://github.com/amin-ale/mcp-gateway/blob/main/docs/demo-transcript.md">Demo</a>
+                <a href="https://github.com/amin-ale/mcp-gateway/blob/main/README.md">Code</a>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">mcp-quickbooks: QuickBooks Online server</div>
+                <div class="d">18 tools + 3 resources over a full OAuth 2.1 flow; 55 offline tests against a fake QBO sandbox.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/mcp-quickbooks/blob/main/README.md">Code</a>
+                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">mcp-crm: HubSpot server</div>
+                <div class="d">15 tools with idempotent writes, batch partial-failure reporting, and a naive-vs-hardened comparison.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/mcp-crm/blob/main/docs/COMPARISON.md">Comparison</a>
+                <a href="https://github.com/amin-ale/mcp-crm/blob/main/README.md">Code</a>
+              </div>
+            </div>
+
+          </div>
+          <p style="margin-top:16px; font-size:13.5px; color:var(--muted);">Code links open the repository README locally. Public GitHub &amp; registry (Smithery / Glama / PulseMCP) listings are added at publish time.</p>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="price-panel">
+          <h3>Price anchor</h3>
+          <div class="price-line">
+            <div class="amt">$55&ndash;75<small> / hr</small></div>
+            <div class="what">Governance, auth &amp; multi-tenant work: the slice nobody else in the market demonstrates.</div>
+          </div>
+          <div class="price-line">
+            <div class="amt">Fixed-price</div>
+            <div class="what">Single-integration server build, quoted per integration and scope. Ask for a number against your tool.</div>
+          </div>
+          <p class="price-note">MCP is a moat, not a volume play: a few genuine posts a day. Hyper-specific requests draw a fraction of the proposals generic AI posts do, so a real server plus this code wins them.</p>
+          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=MCP%20server%20build">Get a quote</a>
+          <p class="terms">Invoice-only. Secrets stay in your environment; test-mode where money is involved.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-strip">
+  <div class="wrap">
+    <h2>Tell me which tool needs an MCP server.</h2>
+    <p>Send the API and how many tenants have to stay isolated. I'll point you at the closest of the three servers above and scope yours.</p>
+    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Amin Ale</span>
+    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
+  </div>
+</footer>
+
+</body>
+</html>

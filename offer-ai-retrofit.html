@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI feature retrofit | Amin Ale</title>
+<meta name="description" content="Add one AI feature to your existing SaaS without breaking it: PII redaction, cost caps, eval gates, feature flags, zero schema breakage. Backed by a real Laravel/Vue retrofit and a patterns playbook.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <div class="brand">
+      <a href="index.html">Amin Ale</a>
+      <span class="tag">Production-safe backend &amp; AI engineering</span>
+    </div>
+    <nav class="nav-links">
+      <a href="offer-mcp.html">MCP servers</a>
+      <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
+      <a href="offer-ai-retrofit.html" class="active">AI retrofit</a>
+      <a href="offer-stripe.html">Stripe billing</a>
+      <a href="offer-extraction.html">Doc extraction</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Offer 03 &middot; AI feature retrofit</div>
+    <h1>One AI feature, added to the codebase you already run.</h1>
+    <p class="lead">Greenfield demo shops can bolt AI onto a blank repo. The hard part is shipping it inside a real product (your schema, your auth, your existing users) with PII redaction, cost caps, and an eval gate so it can't regress. That's the part I do.</p>
+    <p class="sub"><strong>For:</strong> small SaaS vendors posting "add AI to our product" or "fix our AI autocomplete" and naming a stack.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+
+        <div class="block">
+          <h2>What ships with the feature</h2>
+          <ul class="ticks">
+            <li>PII redaction (email, card, SSN, phone) <em>before</em> any prompt leaves your app, pattern-based, with an eval test asserting zero leakage across the recorded cases.</li>
+            <li>Response caching so identical redacted prefixes are served without a second model call.</li>
+            <li>A per-requester daily token budget enforced against logged usage, returning a clean 429 with retry-after when it's hit.</li>
+            <li>A feature flag gating the whole thing (404 when off) plus per-minute rate limiting on the route.</li>
+            <li>A provider-agnostic client interface, so the full test suite runs offline against recorded responses with no API key.</li>
+            <li>A data-driven eval gate in CI asserting exact output, zero PII leakage, and zero schema breakage, with a documented migration plan.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>Proof: a real retrofit and the judgment behind it</h2>
+          <div class="proof-list">
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">Django 5 helpdesk copilot</div>
+                <div class="d">Semantic ticket search, SQL-guarded ask-your-data, summarization with PII redaction, cost caps, and an eval gate, retrofitted onto an existing helpdesk with zero schema breakage. 61 offline tests.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/ai-retrofit-django/blob/main/README.md">Code</a>
+                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">Laravel 12 + Vue 3 retrofit</div>
+                <div class="d">Inline ghost-text reply autocomplete for a support desk: PII redaction, caching, token budget, feature flag, cost report, 25 offline Pest tests. Proves polyglot legacy comfort.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/ai-retrofit-laravel/blob/main/README.md">Code</a>
+                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">AI Retrofit Playbook</div>
+                <div class="d">Seven patterns: sidecar vs in-process, streaming, caching tiers, eval-gated deploys, fallback UX, cost guardrails, vendor-lock hedging. When to use each, and when not to.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/ai-retrofit-playbook/blob/main/PLAYBOOK.md">Read playbook</a>
+                <a href="https://github.com/amin-ale/ai-retrofit-playbook/blob/main/README.md">Code</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="price-panel">
+          <h3>Price anchor</h3>
+          <div class="price-line">
+            <div class="amt">from $400<small> fixed</small></div>
+            <div class="what">One AI feature into an existing app (autocomplete, summarizer, or "ask your data") with the guardrails above included, not bolted on later.</div>
+          </div>
+          <div class="price-line">
+            <div class="amt">Larger scope</div>
+            <div class="what">Multiple features or a deeper copilot: quoted per feature after a look at the codebase.</div>
+          </div>
+          <p class="price-note">Priced against the observed "fix our AI autocomplete, Vue &amp; Laravel: $400" job class. AI clients spend well above the platform average, and the edge is doing it inside legacy code without breakage.</p>
+          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=AI%20feature%20retrofit">Scope a retrofit</a>
+          <p class="terms">You deploy with your own model key. Prompt/response logging and cost caps included. Invoice-only.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-strip">
+  <div class="wrap">
+    <h2>Name the feature and the stack.</h2>
+    <p>Django, FastAPI, Laravel, Rails: tell me the framework and the one AI feature you want. I'll come back with scope, guardrails, and a price.</p>
+    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Amin Ale</span>
+    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
+  </div>
+</footer>
+
+</body>
+</html>

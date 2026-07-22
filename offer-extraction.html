@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice &amp; document extraction | Amin Ale</title>
+<meta name="description" content="Custom document extraction that survives 5,000 documents: field-level confidence, validation rules, a human review queue, and a published accuracy benchmark vs the naive baseline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <div class="brand">
+      <a href="index.html">Amin Ale</a>
+      <span class="tag">Production-safe backend &amp; AI engineering</span>
+    </div>
+    <nav class="nav-links">
+      <a href="offer-mcp.html">MCP servers</a>
+      <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
+      <a href="offer-ai-retrofit.html">AI retrofit</a>
+      <a href="offer-stripe.html">Stripe billing</a>
+      <a href="offer-extraction.html" class="active">Doc extraction</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Offer 05 &middot; Invoice &amp; document extraction</div>
+    <h1>Extraction that survives 5,000 documents, not 5.</h1>
+    <p class="lead">A single-prompt demo looks great on the invoice you picked. It falls apart on the messy, rotated, European-decimal, missing-field ones that make up the other 4,995. I build extraction pipelines with confidence scoring, validation rules, and a human review queue. I publish the accuracy benchmark that proves the difference.</p>
+    <p class="sub"><strong>For:</strong> teams posting extraction jobs that name a <em>volume</em> or an <em>accuracy</em> requirement, not the $15&ndash;37/hr "scrape a PDF" floor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div>
+
+        <div class="block">
+          <h2>What the pipeline does</h2>
+          <ul class="ticks">
+            <li>Ingests PDFs, images, photos, rotated and scanned documents, with deskew and an OCR path that degrades gracefully when no OCR engine is present.</li>
+            <li>Regex PII redaction (email, Luhn-checked card, SSN/SIN, IBAN, phone) <em>before</em> any model call, with a restore map afterward.</li>
+            <li>Layout-aware extraction into a strict schema, then field-level confidence scoring.</li>
+            <li>Validation and repair: line items sum to subtotal, tax math checks out, currency and dates normalized.</li>
+            <li>A confidence-gated human review queue: low-confidence fields get a human, high-confidence ones don't.</li>
+            <li>A correction-feedback loop that turns fixes into few-shot exemplars for future documents.</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <h2>The benchmark: against a naive baseline</h2>
+          <div class="metric-row">
+            <div class="metric"><div class="v">0.902</div><div class="k">pipeline macro-F1<br><span class="synthetic">synthetic / mock-mode</span></div></div>
+            <div class="metric"><div class="v">0.221</div><div class="k">naive single-prompt baseline<br><span class="synthetic">synthetic / mock-mode</span></div></div>
+            <div class="metric"><div class="v">31/45</div><div class="k">wrong-field docs caught by the review gate</div></div>
+          </div>
+          <div class="callout" style="margin-top:16px;">
+            <strong>Honest labelling:</strong> these figures are from a 60-document <strong>synthetic dataset in mock-mode</strong>, published exactly as measured. The real-dataset (SROIE/CORD/DocILE) and real-model benchmark is a documented, reproducible next step: the harness and commands ship with the repo.
+          </div>
+        </div>
+
+        <div class="block">
+          <h2>Proof: open the dashboard and the essay</h2>
+          <div class="proof-list">
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">Benchmarked extraction pipeline</div>
+                <div class="d">The full pipeline plus an eval dashboard, per-field precision/recall/F1, and a failure-case gallery with analysis.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/extraction-pipeline/blob/main/results/synthetic_mock/dashboard.html">Dashboard</a>
+                <a href="https://github.com/amin-ale/extraction-pipeline/blob/main/results/synthetic_mock/metrics.md">Metrics</a>
+                <a href="https://github.com/amin-ale/extraction-pipeline/blob/main/README.md">Code</a>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">"Why your extraction demo fails at 5,000 documents"</div>
+                <div class="d">The data-backed essay behind this offer: the exact failure modes of the naive baseline, and what buying reliability actually looks like.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/writeups/blob/main/why-your-extraction-demo-fails-at-5000-documents.md">Read essay</a>
+              </div>
+            </div>
+
+            <div class="proof">
+              <div class="meta">
+                <div class="t">Failure-case gallery</div>
+                <div class="d">The documents the pipeline got wrong, and why: the honesty that separates an accuracy buyer's vendor from a demo shop.</div>
+              </div>
+              <div class="links">
+                <a href="https://github.com/amin-ale/extraction-pipeline/blob/main/results/synthetic_mock/gallery.html">View gallery</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="price-panel">
+          <h3>Price anchor</h3>
+          <div class="price-line">
+            <div class="amt">Fixed-price</div>
+            <div class="what">Pipeline build quoted on your document volume and target schema, priced well above the $15&ndash;37/hr commodity scraping floor.</div>
+          </div>
+          <div class="price-line">
+            <div class="amt">Benchmarked</div>
+            <div class="what">Every engagement ships with a per-field accuracy benchmark against the naive baseline: the delta is what you're paying for.</div>
+          </div>
+          <p class="price-note">This is the highest-frequency demand of the five, so it's the fastest path to first reviews, but I compete on validation and evals, never on the offshore price floor.</p>
+          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=Document%20extraction%20pipeline">Scope a pipeline</a>
+          <p class="terms">PII redacted before any model call. Sample documents welcome. Invoice-only.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-strip">
+  <div class="wrap">
+    <h2>Send me a handful of your real documents.</h2>
+    <p>The messy ones: rotated scans, foreign formats, missing fields. Tell me the volume and the fields you need. I'll benchmark before I quote.</p>
+    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Amin Ale</span>
+    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
+  </div>
+</footer>
+
+</body>
+</html>
