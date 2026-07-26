@@ -1,28 +1,4 @@
 :root {
-  --paper: #F7F3EA;
-  --ink: #211E1A;
-  --muted: #57514A;
-  --hairline: #DCD3C2;
-  --rule: #B9AE99;
-  --accent: #7B2D26;
-  --band: #F1EBDD;
-  --serif: "Charter", "Bitstream Charter", "XCharter", Georgia, "Times New Roman", serif;
-  --monospace: "Menlo", "Consolas", "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #14181D;
-    --ink: #E3E8ED;
-    --muted: #93A0AB;
-    --hairline: #2A323B;
-    --rule: #46525E;
-    --accent: #8FB2D4;
-    --band: #1A2026;
-  }
-}
-
-:root[data-theme="dark"] {
   --paper: #14181D;
   --ink: #E3E8ED;
   --muted: #93A0AB;
@@ -30,7 +6,11 @@
   --rule: #46525E;
   --accent: #8FB2D4;
   --band: #1A2026;
+  --serif: "Charter", "Bitstream Charter", "XCharter", Georgia, "Times New Roman", serif;
+  --monospace: "Menlo", "Consolas", "Liberation Mono", monospace;
 }
+
+
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -62,7 +42,7 @@ code {
 }
 
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 30px 0 14px; border-bottom: 2px solid var(--accent); }
-.portrait { width: 104px; height: 104px; object-fit: cover; border: 1px solid var(--rule); flex-shrink: 0; }
+.portrait { width: 104px; height: 104px; object-fit: cover; border: 1px solid var(--rule); border-radius: 50%; flex-shrink: 0; }
 .masthead .name { font-size: 21px; font-weight: 700; }
 .masthead .name a { color: var(--ink); text-decoration: none; }
 .masthead .name a:hover { color: var(--accent); }
@@ -77,20 +57,6 @@ code {
   color: var(--muted);
 }
 .leaf a { color: var(--muted); margin-right: 14px; }
-.theme-toggle {
-  margin-left: auto;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2.5px;
-  cursor: pointer;
-}
-.theme-toggle:hover { color: var(--accent); }
 .leaf a:hover { color: var(--accent); }
 .leaf a.here { color: var(--ink); text-decoration: none; font-weight: 700; }
 

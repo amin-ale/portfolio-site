@@ -16,7 +16,6 @@
 <meta name="twitter:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)})();</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +45,6 @@
   <a href="offer-ai-retrofit.html">AI retrofit</a>
   <a href="offer-stripe.html" class="here">Stripe billing</a>
   <a href="offer-extraction.html">Doc extraction</a>
-  <button class="theme-toggle" id="theme-toggle" type="button">dark mode</button>
 </nav>
 
 <main id="main">
@@ -150,14 +148,5 @@
 </footer>
 
 </div>
-<script>
-(function(){
-  var d=document.documentElement,b=document.getElementById("theme-toggle");
-  function dark(){var t=d.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
-  function paint(){b.textContent=dark()?"light mode":"dark mode"}
-  b.addEventListener("click",function(){var v=dark()?"light":"dark";d.setAttribute("data-theme",v);try{localStorage.setItem("theme",v)}catch(e){}paint()});
-  paint();
-})();
-</script>
 </body>
 </html>
