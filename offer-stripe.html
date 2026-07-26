@@ -3,141 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stripe billing &amp; Connect | Amin Ale</title>
-<meta name="description" content="Money-touching Stripe work: proration, dunning, webhook idempotency, Connect payouts, and Chargebee/Recurly to Stripe migrations that don't double-charge. Backed by a chaos-tested reference and a migration harness.">
+<title>Stripe billing, webhooks &amp; migration engineering | Amin Ale</title>
+<meta name="description" content="Stripe billing engineering: webhook idempotency, proration, dunning, Connect payouts, and Chargebee/Recurly to Stripe migrations that don't double-charge. Chaos-tested reference implementation as proof.">
+<link rel="canonical" href="https://amin-ale.github.io/portfolio-site/offer-stripe.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amin Ale">
+<meta property="og:title" content="Stripe billing, webhooks &amp; migration engineering">
+<meta property="og:description" content="Billing logic that doesn't double-charge under a replay storm: webhook idempotency, proration, dunning, Connect, and rehearsed Chargebee/Recurly to Stripe migrations.">
+<meta property="og:url" content="https://amin-ale.github.io/portfolio-site/offer-stripe.html">
+<meta property="og:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Stripe billing and Connect engineering",
+  "serviceType": "Stripe billing, webhooks and migration engineering",
+  "description": "Webhook layers with signature verification and event-level dedup, database-enforced double-charge guards, proration and dunning, Connect marketplaces, and Chargebee/Recurly to Stripe migrations with rehearsed cutover and rollback.",
+  "url": "https://amin-ale.github.io/portfolio-site/offer-stripe.html",
+  "provider": {"@type": "Person", "name": "Amin Ale", "email": "mailto:amin.ale.business@gmail.com", "url": "https://amin-ale.github.io/portfolio-site/", "sameAs": ["https://github.com/amin-ale"]}
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="nav">
-    <div class="brand">
-      <a href="index.html">Amin Ale</a>
-      <span class="tag">Production-safe backend &amp; AI engineering</span>
-    </div>
-    <nav class="nav-links">
-      <a href="offer-mcp.html">MCP servers</a>
-      <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
-      <a href="offer-ai-retrofit.html">AI retrofit</a>
-      <a href="offer-stripe.html" class="active">Stripe billing</a>
-      <a href="offer-extraction.html">Doc extraction</a>
-    </nav>
-  </div>
+<div class="sheet">
+
+<header class="masthead">
+  <p class="name"><a href="index.html">Amin Ale</a></p>
+  <p class="role">Production-safe backend &amp; AI engineering</p>
 </header>
+<nav class="leaf">
+  <a href="offer-mcp.html">MCP servers</a>
+  <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
+  <a href="offer-ai-retrofit.html">AI retrofit</a>
+  <a href="offer-stripe.html" class="here">Stripe billing</a>
+  <a href="offer-extraction.html">Doc extraction</a>
+  <button class="theme-toggle" id="theme-toggle" type="button">dark mode</button>
+</nav>
+
+<main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Offer 04 &middot; Stripe billing &amp; Connect</div>
-    <h1>Billing logic that doesn't double-charge under a replay storm.</h1>
-    <p class="lead">Proration, dunning, webhook idempotency, Connect payouts, and Chargebee/Recurly&nbsp;&rarr;&nbsp;Stripe migrations. This is the money-touching work AI tools still get wrong on edge cases and lowest-bidders won't touch. It's my deliberate non-AI hedge.</p>
-    <p class="sub"><strong>For:</strong> SaaS teams with real revenue, webhook bugs, a migration deadline, or a billing edge case that keeps mis-charging.</p>
-  </div>
+  <p class="folio">Offer 4 of 5 &middot; Stripe billing &amp; Connect</p>
+  <h1>Billing logic that doesn't double-charge under a replay storm.</h1>
+  <p class="lead">Proration, dunning, webhook idempotency, Connect payouts, and Chargebee/Recurly to Stripe migrations. This is the money-touching work AI tools still get wrong on edge cases and lowest-bidders won't touch. It's my deliberate non-AI hedge.</p>
+  <p class="sub"><strong>For:</strong> SaaS teams with real revenue, webhook bugs, a migration deadline, or a billing edge case that keeps mis-charging.</p>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="split">
-      <div>
+  <div class="split">
+    <div>
 
-        <div class="block">
-          <h2>What I build</h2>
-          <ul class="ticks">
-            <li>Webhook layer done right: signature verification, event-level dedup, and a single-writer projection so replayed events can't corrupt state.</li>
-            <li>A database-enforced money guard (one charge row per invoice) that makes double-charging structurally impossible.</li>
-            <li>Correct proration on upgrades/downgrades, trials, dunning sequences, and Stripe Tax, reconciled to the cent.</li>
-            <li>Connect marketplaces: onboarding/KYC, split payouts, refund handling.</li>
-            <li>Chargebee/Recurly&nbsp;&rarr;&nbsp;Stripe migrations with a rehearsed cutover window, a reversible rollback plan, and parallel-run invoice parity.</li>
-            <li>Everything strictly test-mode in my code: live keys are refused outright; you deploy with your own.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <h2>Numbers from the reference runs</h2>
-          <div class="metric-row">
-            <div class="metric"><div class="v">0</div><div class="k">double charges across 45 webhook deliveries, 5 chaos scenarios</div></div>
-            <div class="metric"><div class="v">50/50</div><div class="k">subscriptions migrated, invoice parity</div></div>
-            <div class="metric"><div class="v">450/450</div><div class="k">reconciliation field checks pass</div></div>
-          </div>
-          <p style="margin-top:14px; font-size:14px; color:var(--muted);">Both reports are generated from real runs against a fake Stripe that refuses non-test keys, never hand-typed.</p>
-        </div>
-
-        <div class="block">
-          <h2>Proof: three artifacts you can open</h2>
-          <div class="proof-list">
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Billing reference implementation</div>
-                <div class="d">Full test-mode SaaS billing: proration, dunning, Tax, portal, Connect, plus a chaos script firing duplicate/out-of-order/dropped webhooks.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/stripe-billing-reference/blob/main/docs/chaos-report.md">Chaos report</a>
-                <a href="https://github.com/amin-ale/stripe-billing-reference/blob/main/README.md">Code</a>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Chargebee/Recurly &rarr; Stripe migration runbook</div>
-                <div class="d">Written cutover + rollback runbook and a harness migrating 50 fake subscriptions with a reconciliation report proving invoice parity.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/stripe-migration-runbook/blob/main/RUNBOOK.md">Runbook</a>
-                <a href="https://github.com/amin-ale/stripe-migration-runbook/blob/main/docs/reconciliation-report.md">Reconciliation</a>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">stripe-webhook-kit: OSS library</div>
-                <div class="d">Drop-in idempotent webhook handler (FastAPI + Express adapters): verify, dedupe, outbox, retry, dead-letter. Under 500 LOC, exhaustively tested.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/stripe-webhook-kit/blob/main/README.md">Code</a>
-                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+      <div class="block">
+        <h2>What I build</h2>
+        <ul class="ticks">
+          <li>Webhook layer done right: signature verification, event-level dedup, and a single-writer projection so replayed events can't corrupt state.</li>
+          <li>A database-enforced money guard (one charge row per invoice) that makes double-charging structurally impossible.</li>
+          <li>Correct proration on upgrades/downgrades, trials, dunning sequences, and Stripe Tax, reconciled to the cent.</li>
+          <li>Connect marketplaces: onboarding/KYC, split payouts, refund handling.</li>
+          <li>Chargebee/Recurly to Stripe migrations with a rehearsed cutover window, a reversible rollback plan, and parallel-run invoice parity.</li>
+          <li>Everything strictly test-mode in my code: live keys are refused outright; you deploy with your own.</li>
+        </ul>
       </div>
 
-      <aside>
-        <div class="price-panel">
-          <h3>Price anchor</h3>
-          <div class="price-line">
-            <div class="amt">Fixed-price</div>
-            <div class="what">Per engagement (webhook hardening, a proration/dunning fix, or a full migration), quoted on scope. Ask for a number against your setup.</div>
+      <div class="block">
+        <h2>Numbers from the reference runs</h2>
+        <table class="figures">
+          <tr><td class="v">0</td><td class="k">double charges across 45 webhook deliveries, 5 chaos scenarios</td></tr>
+          <tr><td class="v">50 of 50</td><td class="k">subscriptions migrated, invoice parity</td></tr>
+          <tr><td class="v">450 of 450</td><td class="k">reconciliation field checks pass</td></tr>
+        </table>
+        <p class="note">Both reports are generated from real runs against a fake Stripe that refuses non-test keys, never hand-typed.</p>
+      </div>
+
+      <div class="block">
+        <h2>Proof: three artifacts you can open</h2>
+        <div class="proof-list">
+
+          <div class="proof">
+            <p class="t">Billing reference implementation</p>
+            <p class="d">Full test-mode SaaS billing: proration, dunning, Tax, portal, Connect, plus a chaos script firing duplicate/out-of-order/dropped webhooks.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/stripe-billing-reference/blob/main/docs/chaos-report.md">Chaos report</a>
+              <a href="https://github.com/amin-ale/stripe-billing-reference">Code</a>
+            </p>
           </div>
-          <div class="price-line">
-            <div class="amt">$3&ndash;5K<small> / mo</small></div>
-            <div class="what">Advisory retainer for teams that want billing kept correct as it grows: the natural follow-on from a first project.</div>
+
+          <div class="proof">
+            <p class="t">Chargebee/Recurly to Stripe migration runbook</p>
+            <p class="d">Written cutover + rollback runbook and a harness migrating 50 fake subscriptions with a reconciliation report proving invoice parity.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/stripe-migration-runbook/blob/main/RUNBOOK.md">Runbook</a>
+              <a href="https://github.com/amin-ale/stripe-migration-runbook/blob/main/docs/reconciliation-report.md">Reconciliation</a>
+            </p>
           </div>
-          <p class="price-note">Buyers rarely price-differentiate billing work at posting time; the premium comes from references and a demo that <em>is</em> the interview. These artifacts are that demo.</p>
-          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=Stripe%20billing%20work">Get a quote</a>
-          <p class="terms">Test-mode only in my code; live keys refused. You deploy with your own keys. Invoice-only.</p>
+
+          <div class="proof">
+            <p class="t">stripe-webhook-kit: OSS library</p>
+            <p class="d">Drop-in idempotent webhook handler (FastAPI + Express adapters): verify, dedupe, outbox, retry, dead-letter. Under 500 LOC, exhaustively tested.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/stripe-webhook-kit">Code</a>
+            </p>
+          </div>
+
         </div>
-      </aside>
+      </div>
 
     </div>
+
+    <aside class="statement">
+      <h3>Price anchor</h3>
+      <div class="price-line">
+        <p class="amt">Fixed-price</p>
+        <p class="what">Per engagement (webhook hardening, a proration/dunning fix, or a full migration), quoted on scope. Ask for a number against your setup.</p>
+      </div>
+      <div class="price-line">
+        <p class="amt">$3&ndash;5K<small> / mo</small></p>
+        <p class="what">Advisory retainer for teams that want billing kept correct as it grows: the natural follow-on from a first project.</p>
+      </div>
+      <p class="price-note">Buyers rarely price-differentiate billing work at posting time; the premium comes from references and a demo that <em>is</em> the interview. These artifacts are that demo.</p>
+      <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=Stripe%20billing%20work">Get a quote</a>
+      <p class="terms">Test-mode only in my code; live keys refused. You deploy with your own keys. Invoice-only.</p>
+    </aside>
+
   </div>
 </section>
 
 <section class="contact-strip">
-  <div class="wrap">
-    <h2>What's the billing problem?</h2>
-    <p>A webhook that fires twice, proration that's off, or a migration you're afraid to run: describe it and I'll point you at the matching artifact and a scope.</p>
-    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
-  </div>
+  <h2>What's the billing problem?</h2>
+  <p>A webhook that fires twice, proration that's off, or a migration you're afraid to run: describe it and I'll point you at the matching artifact and a scope.</p>
+  <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
 </section>
 
+</main>
+
 <footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 Amin Ale</span>
-    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
-  </div>
+  <p>&copy; 2026 Amin Ale &middot; <a href="index.html">all offers</a> &middot; invoice-only &middot; US/Canada timezone</p>
 </footer>
 
+</div>
+<script>
+(function(){
+  var d=document.documentElement,b=document.getElementById("theme-toggle");
+  function dark(){var t=d.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+  function paint(){b.textContent=dark()?"light mode":"dark mode"}
+  b.addEventListener("click",function(){var v=dark()?"light":"dark";d.setAttribute("data-theme",v);try{localStorage.setItem("theme",v)}catch(e){}paint()});
+  paint();
+})();
+</script>
 </body>
 </html>

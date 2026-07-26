@@ -3,131 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI feature retrofit | Amin Ale</title>
-<meta name="description" content="Add one AI feature to your existing SaaS without breaking it: PII redaction, cost caps, eval gates, feature flags, zero schema breakage. Backed by a real Laravel/Vue retrofit and a patterns playbook.">
+<title>Add an AI feature to your existing SaaS safely | Amin Ale</title>
+<meta name="description" content="AI feature retrofit for existing products: LLM autocomplete, summarization, or ask-your-data inside your real schema and auth, with PII redaction, cost caps, and an eval gate. From $400 fixed per feature.">
+<link rel="canonical" href="https://amin-ale.github.io/portfolio-site/offer-ai-retrofit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amin Ale">
+<meta property="og:title" content="Add an AI feature to your existing SaaS safely">
+<meta property="og:description" content="One AI feature shipped inside your real product: PII redaction, cost caps, eval gates, zero schema breakage. Backed by real Django and Laravel retrofits.">
+<meta property="og:url" content="https://amin-ale.github.io/portfolio-site/offer-ai-retrofit.html">
+<meta property="og:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI feature retrofit",
+  "serviceType": "LLM feature integration into existing software",
+  "description": "One AI feature added to an existing SaaS without breaking it: PII redaction before any prompt leaves the app, response caching, token budgets, feature flags, and a data-driven eval gate in CI.",
+  "url": "https://amin-ale.github.io/portfolio-site/offer-ai-retrofit.html",
+  "provider": {"@type": "Person", "name": "Amin Ale", "email": "mailto:amin.ale.business@gmail.com", "url": "https://amin-ale.github.io/portfolio-site/", "sameAs": ["https://github.com/amin-ale"]},
+  "offers": {"@type": "Offer", "name": "Single AI feature retrofit", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "400", "priceCurrency": "USD"}}
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="nav">
-    <div class="brand">
-      <a href="index.html">Amin Ale</a>
-      <span class="tag">Production-safe backend &amp; AI engineering</span>
-    </div>
-    <nav class="nav-links">
-      <a href="offer-mcp.html">MCP servers</a>
-      <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
-      <a href="offer-ai-retrofit.html" class="active">AI retrofit</a>
-      <a href="offer-stripe.html">Stripe billing</a>
-      <a href="offer-extraction.html">Doc extraction</a>
-    </nav>
-  </div>
+<div class="sheet">
+
+<header class="masthead">
+  <p class="name"><a href="index.html">Amin Ale</a></p>
+  <p class="role">Production-safe backend &amp; AI engineering</p>
 </header>
+<nav class="leaf">
+  <a href="offer-mcp.html">MCP servers</a>
+  <a href="offer-vibe-hardening.html">Vibe-code hardening</a>
+  <a href="offer-ai-retrofit.html" class="here">AI retrofit</a>
+  <a href="offer-stripe.html">Stripe billing</a>
+  <a href="offer-extraction.html">Doc extraction</a>
+  <button class="theme-toggle" id="theme-toggle" type="button">dark mode</button>
+</nav>
+
+<main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Offer 03 &middot; AI feature retrofit</div>
-    <h1>One AI feature, added to the codebase you already run.</h1>
-    <p class="lead">Greenfield demo shops can bolt AI onto a blank repo. The hard part is shipping it inside a real product (your schema, your auth, your existing users) with PII redaction, cost caps, and an eval gate so it can't regress. That's the part I do.</p>
-    <p class="sub"><strong>For:</strong> small SaaS vendors posting "add AI to our product" or "fix our AI autocomplete" and naming a stack.</p>
-  </div>
+  <p class="folio">Offer 3 of 5 &middot; AI feature retrofit</p>
+  <h1>One AI feature, added to the codebase you already run.</h1>
+  <p class="lead">Greenfield demo shops can bolt AI onto a blank repo. The hard part is shipping it inside a real product (your schema, your auth, your existing users) with PII redaction, cost caps, and an eval gate so it can't regress. That's the part I do.</p>
+  <p class="sub"><strong>For:</strong> small SaaS vendors posting "add AI to our product" or "fix our AI autocomplete" and naming a stack.</p>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="split">
-      <div>
+  <div class="split">
+    <div>
 
-        <div class="block">
-          <h2>What ships with the feature</h2>
-          <ul class="ticks">
-            <li>PII redaction (email, card, SSN, phone) <em>before</em> any prompt leaves your app, pattern-based, with an eval test asserting zero leakage across the recorded cases.</li>
-            <li>Response caching so identical redacted prefixes are served without a second model call.</li>
-            <li>A per-requester daily token budget enforced against logged usage, returning a clean 429 with retry-after when it's hit.</li>
-            <li>A feature flag gating the whole thing (404 when off) plus per-minute rate limiting on the route.</li>
-            <li>A provider-agnostic client interface, so the full test suite runs offline against recorded responses with no API key.</li>
-            <li>A data-driven eval gate in CI asserting exact output, zero PII leakage, and zero schema breakage, with a documented migration plan.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <h2>Proof: a real retrofit and the judgment behind it</h2>
-          <div class="proof-list">
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Django 5 helpdesk copilot</div>
-                <div class="d">Semantic ticket search, SQL-guarded ask-your-data, summarization with PII redaction, cost caps, and an eval gate, retrofitted onto an existing helpdesk with zero schema breakage. 61 offline tests.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/ai-retrofit-django/blob/main/README.md">Code</a>
-                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Laravel 12 + Vue 3 retrofit</div>
-                <div class="d">Inline ghost-text reply autocomplete for a support desk: PII redaction, caching, token budget, feature flag, cost report, 25 offline Pest tests. Proves polyglot legacy comfort.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/ai-retrofit-laravel/blob/main/README.md">Code</a>
-                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">AI Retrofit Playbook</div>
-                <div class="d">Seven patterns: sidecar vs in-process, streaming, caching tiers, eval-gated deploys, fallback UX, cost guardrails, vendor-lock hedging. When to use each, and when not to.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/ai-retrofit-playbook/blob/main/PLAYBOOK.md">Read playbook</a>
-                <a href="https://github.com/amin-ale/ai-retrofit-playbook/blob/main/README.md">Code</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+      <div class="block">
+        <h2>What ships with the feature</h2>
+        <ul class="ticks">
+          <li>PII redaction (email, card, SSN, phone) <em>before</em> any prompt leaves your app, pattern-based, with an eval test asserting zero leakage across the recorded cases.</li>
+          <li>Response caching so identical redacted prefixes are served without a second model call.</li>
+          <li>A per-requester daily token budget enforced against logged usage, returning a clean 429 with retry-after when it's hit.</li>
+          <li>A feature flag gating the whole thing (404 when off) plus per-minute rate limiting on the route.</li>
+          <li>A provider-agnostic client interface, so the full test suite runs offline against recorded responses with no API key.</li>
+          <li>A data-driven eval gate in CI asserting exact output, zero PII leakage, and zero schema breakage, with a documented migration plan.</li>
+        </ul>
       </div>
 
-      <aside>
-        <div class="price-panel">
-          <h3>Price anchor</h3>
-          <div class="price-line">
-            <div class="amt">from $400<small> fixed</small></div>
-            <div class="what">One AI feature into an existing app (autocomplete, summarizer, or "ask your data") with the guardrails above included, not bolted on later.</div>
+      <div class="block">
+        <h2>Proof: a real retrofit and the judgment behind it</h2>
+        <div class="proof-list">
+
+          <div class="proof">
+            <p class="t">Django 5 helpdesk copilot</p>
+            <p class="d">Semantic ticket search, SQL-guarded ask-your-data, summarization with PII redaction, cost caps, and an eval gate, retrofitted onto an existing helpdesk with zero schema breakage. 61 offline tests.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/ai-retrofit-django">Code</a>
+            </p>
           </div>
-          <div class="price-line">
-            <div class="amt">Larger scope</div>
-            <div class="what">Multiple features or a deeper copilot: quoted per feature after a look at the codebase.</div>
+
+          <div class="proof">
+            <p class="t">Laravel 12 + Vue 3 retrofit</p>
+            <p class="d">Inline ghost-text reply autocomplete for a support desk: PII redaction, caching, token budget, feature flag, cost report, 25 offline Pest tests. Proves polyglot legacy comfort.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/ai-retrofit-laravel">Code</a>
+            </p>
           </div>
-          <p class="price-note">Priced against the observed "fix our AI autocomplete, Vue &amp; Laravel: $400" job class. AI clients spend well above the platform average, and the edge is doing it inside legacy code without breakage.</p>
-          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=AI%20feature%20retrofit">Scope a retrofit</a>
-          <p class="terms">You deploy with your own model key. Prompt/response logging and cost caps included. Invoice-only.</p>
+
+          <div class="proof">
+            <p class="t">AI Retrofit Playbook</p>
+            <p class="d">Seven patterns: sidecar vs in-process, streaming, caching tiers, eval-gated deploys, fallback UX, cost guardrails, vendor-lock hedging. When to use each, and when not to.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/ai-retrofit-playbook/blob/main/PLAYBOOK.md">Read playbook</a>
+              <a href="https://github.com/amin-ale/ai-retrofit-playbook">Code</a>
+            </p>
+          </div>
+
         </div>
-      </aside>
+      </div>
 
     </div>
+
+    <aside class="statement">
+      <h3>Price anchor</h3>
+      <div class="price-line">
+        <p class="amt">from $400<small> fixed</small></p>
+        <p class="what">One AI feature into an existing app (autocomplete, summarizer, or "ask your data") with the guardrails above included, not bolted on later.</p>
+      </div>
+      <div class="price-line">
+        <p class="amt">Larger scope</p>
+        <p class="what">Multiple features or a deeper copilot: quoted per feature after a look at the codebase.</p>
+      </div>
+      <p class="price-note">Priced against the observed "fix our AI autocomplete, Vue &amp; Laravel: $400" job class. AI clients spend well above the platform average, and the edge is doing it inside legacy code without breakage.</p>
+      <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=AI%20feature%20retrofit">Scope a retrofit</a>
+      <p class="terms">You deploy with your own model key. Prompt/response logging and cost caps included. Invoice-only.</p>
+    </aside>
+
   </div>
 </section>
 
 <section class="contact-strip">
-  <div class="wrap">
-    <h2>Name the feature and the stack.</h2>
-    <p>Django, FastAPI, Laravel, Rails: tell me the framework and the one AI feature you want. I'll come back with scope, guardrails, and a price.</p>
-    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
-  </div>
+  <h2>Name the feature and the stack.</h2>
+  <p>Django, FastAPI, Laravel, Rails: tell me the framework and the one AI feature you want. I'll come back with scope, guardrails, and a price.</p>
+  <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
 </section>
 
+</main>
+
 <footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 Amin Ale</span>
-    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
-  </div>
+  <p>&copy; 2026 Amin Ale &middot; <a href="index.html">all offers</a> &middot; invoice-only &middot; US/Canada timezone</p>
 </footer>
 
+</div>
+<script>
+(function(){
+  var d=document.documentElement,b=document.getElementById("theme-toggle");
+  function dark(){var t=d.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+  function paint(){b.textContent=dark()?"light mode":"dark mode"}
+  b.addEventListener("click",function(){var v=dark()?"light":"dark";d.setAttribute("data-theme",v);try{localStorage.setItem("theme",v)}catch(e){}paint()});
+  paint();
+})();
+</script>
 </body>
 </html>

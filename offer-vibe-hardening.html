@@ -3,150 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibe-code hardening &amp; audits | Amin Ale</title>
-<meta name="description" content="Security hardening for Lovable/Bolt/Cursor apps: exposed keys, missing RLS, BOLA/IDOR, mass assignment. Fixed-price audit plus full hardening, backed by a before/after case study.">
+<title>Lovable &amp; Bolt app security audits and hardening | Amin Ale</title>
+<meta name="description" content="Security audit and hardening for Lovable, Bolt, and Cursor apps: exposed service-role keys, missing Supabase RLS, BOLA/IDOR, mass assignment. $500 fixed audit, backed by a public before/after case study.">
+<link rel="canonical" href="https://amin-ale.github.io/portfolio-site/offer-vibe-hardening.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amin Ale">
+<meta property="og:title" content="Lovable &amp; Bolt app security audits and hardening">
+<meta property="og:description" content="I find the holes AI app builders leave behind, prove each one with a working exploit, then close it and prove it's closed. Fixed-price audit, public before/after case study.">
+<meta property="og:url" content="https://amin-ale.github.io/portfolio-site/offer-vibe-hardening.html">
+<meta property="og:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amin-ale.github.io/portfolio-site/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Security audit and hardening of AI-built apps",
+  "serviceType": "Application security audit",
+  "description": "Fixed-price stabilization and security audit for apps built with Lovable, Bolt, or Cursor, plus full hardening: secrets in client code, Supabase RLS, BOLA/IDOR, input validation, rate limiting, storage policies.",
+  "url": "https://amin-ale.github.io/portfolio-site/offer-vibe-hardening.html",
+  "provider": {"@type": "Person", "name": "Amin Ale", "email": "mailto:amin.ale.business@gmail.com", "url": "https://amin-ale.github.io/portfolio-site/", "sameAs": ["https://github.com/amin-ale"]},
+  "offers": {"@type": "Offer", "name": "Stabilization & Security Audit", "price": "500", "priceCurrency": "USD"}
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="nav">
-    <div class="brand">
-      <a href="index.html">Amin Ale</a>
-      <span class="tag">Production-safe backend &amp; AI engineering</span>
-    </div>
-    <nav class="nav-links">
-      <a href="offer-mcp.html">MCP servers</a>
-      <a href="offer-vibe-hardening.html" class="active">Vibe-code hardening</a>
-      <a href="offer-ai-retrofit.html">AI retrofit</a>
-      <a href="offer-stripe.html">Stripe billing</a>
-      <a href="offer-extraction.html">Doc extraction</a>
-    </nav>
-  </div>
+<div class="sheet">
+
+<header class="masthead">
+  <p class="name"><a href="index.html">Amin Ale</a></p>
+  <p class="role">Production-safe backend &amp; AI engineering</p>
 </header>
+<nav class="leaf">
+  <a href="offer-mcp.html">MCP servers</a>
+  <a href="offer-vibe-hardening.html" class="here">Vibe-code hardening</a>
+  <a href="offer-ai-retrofit.html">AI retrofit</a>
+  <a href="offer-stripe.html">Stripe billing</a>
+  <a href="offer-extraction.html">Doc extraction</a>
+  <button class="theme-toggle" id="theme-toggle" type="button">dark mode</button>
+</nav>
+
+<main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Offer 02 &middot; Vibe-code hardening &amp; audits</div>
-    <h1>Your AI-built app works. That's not the same as safe.</h1>
-    <p class="lead">Lovable, Bolt, and Cursor ship apps fast and leave the same holes every time: the service-role key in the browser bundle, RLS switched off, ownership never checked, no rate limit on login. I find them, prove each one with a working exploit, then close it and prove it's closed.</p>
-    <p class="sub"><strong>For:</strong> solo founders and small teams with a shipped AI-built app and "fix / secure my Lovable app" on their mind.</p>
-  </div>
+  <p class="folio">Offer 2 of 5 &middot; Vibe-code hardening &amp; audits</p>
+  <h1>Your AI-built app works. That's not the same as safe.</h1>
+  <p class="lead">Lovable, Bolt, and Cursor ship apps fast and leave the same holes every time: the service-role key in the browser bundle, RLS switched off, ownership never checked, no rate limit on login. I find them, prove each one with a working exploit, then close it and prove it's closed.</p>
+  <p class="sub"><strong>For:</strong> solo founders and small teams with a shipped AI-built app and "fix / secure my Lovable app" on their mind.</p>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="split">
-      <div>
+  <div class="split">
+    <div>
 
-        <div class="block">
-          <h2>What I check and fix</h2>
-          <ul class="ticks">
-            <li>Secrets in client code: service-role keys, API keys, and <code>.env</code> files that shipped to the browser.</li>
-            <li>Row-Level Security: tables with RLS disabled or a permissive <code>using(true)</code> policy exposing every row.</li>
-            <li>Authorization: BOLA/IDOR on resource routes, mass assignment (self-promotion to admin), missing authz on admin endpoints.</li>
-            <li>Input validation, per-user rate limiting, and an origin allowlist instead of wildcard CORS.</li>
-            <li>Storage bucket policies, structured logging with header redaction, and PII redaction before any model call.</li>
-            <li>An eval harness and exploit tests, so every fix is backed by a test that fails on the old code and passes on the new.</li>
-          </ul>
-        </div>
-
-        <div class="block">
-          <h2>The metrics from the reference engagement</h2>
-          <div class="metric-row">
-            <div class="metric"><div class="v">19</div><div class="k">vulnerabilities catalogued</div></div>
-            <div class="metric"><div class="v">5</div><div class="k">rated critical</div></div>
-            <div class="metric"><div class="v">21&rarr;52</div><div class="k">exploit tests: proving holes &rarr; proving closure</div></div>
-          </div>
-          <p style="margin-top:14px; font-size:14px; color:var(--muted);">Every finding carries an exploit walkthrough and a linked proving test. Findings are worded as point-in-time observations of authorized systems only.</p>
-        </div>
-
-        <div class="block">
-          <h2>Proof: read the work before you buy</h2>
-          <div class="proof-list">
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Before / after hardening case study</div>
-                <div class="d">A real SaaS in two branches: the app as the AI shipped it, and the hardened version. The diff is the pitch.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/vibe-hardening-case-study/blob/main/VULNERABILITIES.md">19 findings</a>
-                <a href="https://github.com/amin-ale/vibe-hardening-case-study/blob/main/README.md">Code</a>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Sample audit report (redacted)</div>
-                <div class="d">The exact deliverable you receive: exec summary, a 16-row findings table (the same finding classes as the case study, consolidated and redacted for a client), exploit walkthroughs, sequenced fix plan, re-test checklist.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/audit-report-sample/blob/main/REPORT.md">Read report</a>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">vibe-audit: open-source scanner</div>
-                <div class="d">CLI that flags secrets, service-role keys, missing RLS, public buckets, unvalidated webhooks and more. Run it yourself first.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/vibe-audit/blob/main/README.md">Code</a>
-                <span class="links placeholder" title="Repository link: add once published">Repo &#9633;</span>
-              </div>
-            </div>
-
-            <div class="proof">
-              <div class="meta">
-                <div class="t">Find-the-12-holes playground</div>
-                <div class="d">A deliberately vulnerable app with 12 planted real-world holes and the answer-key write-up for each.</div>
-              </div>
-              <div class="links">
-                <a href="https://github.com/amin-ale/vibe-playground/blob/main/README.md">Code</a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+      <div class="block">
+        <h2>What I check and fix</h2>
+        <ul class="ticks">
+          <li>Secrets in client code: service-role keys, API keys, and <code>.env</code> files that shipped to the browser.</li>
+          <li>Row-Level Security: tables with RLS disabled or a permissive <code>using(true)</code> policy exposing every row.</li>
+          <li>Authorization: BOLA/IDOR on resource routes, mass assignment (self-promotion to admin), missing authz on admin endpoints.</li>
+          <li>Input validation, per-user rate limiting, and an origin allowlist instead of wildcard CORS.</li>
+          <li>Storage bucket policies, structured logging with header redaction, and PII redaction before any model call.</li>
+          <li>An eval harness and exploit tests, so every fix is backed by a test that fails on the old code and passes on the new.</li>
+        </ul>
       </div>
 
-      <aside>
-        <div class="price-panel">
-          <h3>Price anchor</h3>
-          <div class="price-line">
-            <div class="amt">$500<small> fixed</small></div>
-            <div class="what">Stabilization &amp; Security Audit: the report above, against your app. Buyers purchase the format sight unseen.</div>
+      <div class="block">
+        <h2>The metrics from the reference engagement</h2>
+        <table class="figures">
+          <tr><td class="v">19</td><td class="k">vulnerabilities catalogued</td></tr>
+          <tr><td class="v">5</td><td class="k">rated critical</td></tr>
+          <tr><td class="v">21, then 52</td><td class="k">exploit tests: first proving the holes, then proving closure</td></tr>
+        </table>
+        <p class="note">Every finding carries an exploit walkthrough and a linked proving test. Findings are worded as point-in-time observations of authorized systems only.</p>
+      </div>
+
+      <div class="block">
+        <h2>Proof: read the work before you buy</h2>
+        <div class="proof-list">
+
+          <div class="proof">
+            <p class="t">Before / after hardening case study</p>
+            <p class="d">A real SaaS in two branches: the app as the AI shipped it, and the hardened version. The diff is the pitch.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/vibe-hardening-case-study/blob/main/VULNERABILITIES.md">19 findings</a>
+              <a href="https://github.com/amin-ale/vibe-hardening-case-study">Code</a>
+            </p>
           </div>
-          <div class="price-line">
-            <div class="amt">$40&ndash;80<small> / hr</small></div>
-            <div class="what">Full hardening: I close the holes and add the tests that keep them closed.</div>
+
+          <div class="proof">
+            <p class="t">Sample audit report (redacted)</p>
+            <p class="d">The exact deliverable you receive: exec summary, a 16-row findings table (the same finding classes as the case study, consolidated and redacted for a client), exploit walkthroughs, sequenced fix plan, re-test checklist.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/audit-report-sample/blob/main/REPORT.md">Read report</a>
+            </p>
           </div>
-          <p class="price-note">Senior appsec judgment sits structurally above the $25&ndash;100 Fiverr "cleanup" floor. The audit is the entry point; hardening and a monitoring retainer follow from it.</p>
-          <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=Vibe-code%20audit">Book an audit</a>
-          <p class="terms">Point-in-time findings on systems you own or authorize. Invoice-only, no NDA required to start.</p>
+
+          <div class="proof">
+            <p class="t">vibe-audit: open-source scanner</p>
+            <p class="d">CLI that flags secrets, service-role keys, missing RLS, public buckets, unvalidated webhooks and more. Run it yourself first.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/vibe-audit">Code</a>
+            </p>
+          </div>
+
+          <div class="proof">
+            <p class="t">Find-the-12-holes playground</p>
+            <p class="d">A deliberately vulnerable app with 12 planted real-world holes and the answer-key write-up for each.</p>
+            <p class="links">
+              <a href="https://github.com/amin-ale/vibe-playground">Code</a>
+            </p>
+          </div>
+
         </div>
-      </aside>
+      </div>
 
     </div>
+
+    <aside class="statement">
+      <h3>Price anchor</h3>
+      <div class="price-line">
+        <p class="amt">$500<small> fixed</small></p>
+        <p class="what">Stabilization &amp; Security Audit: the report above, against your app. Buyers purchase the format sight unseen.</p>
+      </div>
+      <div class="price-line">
+        <p class="amt">$40&ndash;80<small> / hr</small></p>
+        <p class="what">Full hardening: I close the holes and add the tests that keep them closed.</p>
+      </div>
+      <p class="price-note">Senior appsec judgment sits structurally above the $25&ndash;100 Fiverr "cleanup" floor. The audit is the entry point; hardening and a monitoring retainer follow from it.</p>
+      <a class="contact-btn" href="mailto:amin.ale.business@gmail.com?subject=Vibe-code%20audit">Book an audit</a>
+      <p class="terms">Point-in-time findings on systems you own or authorize. Invoice-only, no NDA required to start.</p>
+    </aside>
+
   </div>
 </section>
 
 <section class="contact-strip">
-  <div class="wrap">
-    <h2>Send me the app and the platform it was built on.</h2>
-    <p>Lovable, Bolt, Cursor, Supabase: tell me the stack and whether it's live. I'll scope the audit and, if you want, the fix.</p>
-    <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
-  </div>
+  <h2>Send me the app and the platform it was built on.</h2>
+  <p>Lovable, Bolt, Cursor, Supabase: tell me the stack and whether it's live. I'll scope the audit and, if you want, the fix.</p>
+  <a class="mail-big" href="mailto:amin.ale.business@gmail.com">amin.ale.business@gmail.com</a>
 </section>
 
+</main>
+
 <footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 Amin Ale</span>
-    <span><a href="index.html">All offers</a> &middot; invoice-only &middot; US/Canada timezone</span>
-  </div>
+  <p>&copy; 2026 Amin Ale &middot; <a href="index.html">all offers</a> &middot; invoice-only &middot; US/Canada timezone</p>
 </footer>
 
+</div>
+<script>
+(function(){
+  var d=document.documentElement,b=document.getElementById("theme-toggle");
+  function dark(){var t=d.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+  function paint(){b.textContent=dark()?"light mode":"dark mode"}
+  b.addEventListener("click",function(){var v=dark()?"light":"dark";d.setAttribute("data-theme",v);try{localStorage.setItem("theme",v)}catch(e){}paint()});
+  paint();
+})();
+</script>
 </body>
 </html>
